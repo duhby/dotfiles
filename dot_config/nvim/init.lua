@@ -15,7 +15,9 @@ vim.o.mouse = ''
 -- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
 
-vim.o.tabstop = 4
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
+vim.o.tabstop = 2
 
 -- Prefer "+ to explicitly copy to system clipboard
 -- Schedule the setting after `UiEnter` because it can increase startup-time.
@@ -603,7 +605,14 @@ require('lazy').setup({
         -- ts_ls = {},
 
         -- Typescript
-        ts_ls = {},
+        ts_ls = {
+          on_attach = function(client, _)
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+          end,
+        },
+        oxlint = {},
+        oxfmt = {},
         -- Nix
         nil_ls = {},
         -- Rust
@@ -648,7 +657,7 @@ require('lazy').setup({
       -- You can add other tools here that you want Mason to install
       -- for you, so that they are available from within Neovim.
       local ensure_installed = vim.tbl_keys(servers or {})
-      -- For tools that aren't language servers and don't need .setup() called
+      -- For tools that don't implement the LSP and don't need .setup() called
       vim.list_extend(ensure_installed, {
         -- Lua
         'stylua',
@@ -656,9 +665,6 @@ require('lazy').setup({
         'alejandra',
         -- Python
         'mypy', -- TODO: remove once ty is added
-        -- Typescript
-        'eslint_d',
-        'prettierd',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
@@ -717,8 +723,10 @@ require('lazy').setup({
           'ruff_organize_imports',
         },
         nix = { 'alejandra' },
-        javascript = { 'prettierd' },
-        typescript = { 'prettierd' },
+        javascript = { 'oxfmt' },
+        typescript = { 'oxfmt' },
+        json = { 'oxfmt' },
+        svelte = { 'oxfmt' },
 
         -- You can use 'stop_after_first' to run the first available formatter from the list
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
