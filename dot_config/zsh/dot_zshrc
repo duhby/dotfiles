@@ -21,18 +21,8 @@ alias l="eza -l --icons --git -a"
 alias lt="eza --tree --level=2 --icons --git --long"
 alias vi="nvim"
 
-# Directory environments
-# see https://github.com/nix-community/nix-direnv/issues/324
-# see https://github.com/direnv/direnv/issues/1084
-# TODO: temporarily removed because it was causing issues with `bun dev`
-# https://www.answeroverflow.com/m/1336001291503013961
-function enterNixDevelopShell {
-  if [[ -f devenv.nix && -z "$IN_NIX_SHELL" ]]; then
-    devenv shell -- zsh
-  fi
-}
-# Append to chpwd_functions so it runs when cd'ing
-chpwd_functions+=("enterNixDevelopShell")
+# Auto activation
+eval "$(devenv hook zsh)"
 
 # Startup
 # pokeget random --hide-name
