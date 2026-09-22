@@ -9,6 +9,7 @@ bindsym --to-code {
     $mod+d exec vesktop
     $mod+o exec obs
     $mod+x exec swaylock -f
+    $mod+v exec virt-manager
 
     # Reload
     $mod+Shift+r reload
