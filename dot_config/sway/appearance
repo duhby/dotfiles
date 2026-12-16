@@ -49,3 +49,8 @@ font pango:monospace 1
 # smart_gaps off
 # for_window [title="^.*"] title_format = ""
 # default_border none
+
+client.focused          $x4     $x0     $xfg    $x4       $x4
+client.focused_inactive $x8     $x0     $x15    $x8       $x8
+client.unfocused        $x8     $xbg    $x8     $x8       $x8
+client.urgent           $x1     $x0     $xfg    $x1       $x1
