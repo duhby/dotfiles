@@ -9,7 +9,7 @@ set {
 
     #$screenshots_dir $HOME/pix/screenshots
 
-    $term wezterm
+    $term ghostty
 
     # Combined application launcher + window switcher
     $menu $sway/rofi-sway
