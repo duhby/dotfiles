@@ -10,6 +10,7 @@ bindsym --to-code {
     $mod+o exec obs
     $mod+x exec swaylock -f
     $mod+v exec virt-manager
+    $mod+r exec rex-rune
 
     # Reload
     $mod+Shift+r reload
