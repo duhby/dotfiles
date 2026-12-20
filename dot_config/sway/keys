@@ -6,7 +6,7 @@ bindsym --to-code {
     $mod+Return exec $term
     $mod+i exec zen-beta
     $mod+m exec prismlauncher
-    $mod+d exec vesktop
+    $mod+d exec yapfast
     $mod+o exec obs
     $mod+x exec swaylock -f
     $mod+v exec virt-manager
@@ -63,6 +63,11 @@ bindsym --to-code {
     #$mod+Print exec "cd $screenshots_dir && iv $(ls -t)"
     # Open last screenshot with Gimp
     #$mod+Shift+Print exec "cd $screenshots_dir && gimp $(ls -t | head -n1)"
+
+    # Media
+    XF86AudioPrev exec playerctl previous
+    XF86AudioPlay exec playerctl play-pause
+    XF86AudioNext exec playerctl next
 
     # Brightness
     XF86MonBrightnessDown exec sh -c \
